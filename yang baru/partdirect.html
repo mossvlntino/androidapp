@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Part Direct</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body class="page">
+  <div class="header">
+    <a href="homepage.html">←</a>
+    <h1>Part Direct</h1>
+  </div>
+
+  <div class="tab">
+    <div id="tabScanner" class="tab-item active" onclick="switchTab('scanner')">Scanner</div>
+    <div id="tabHistory" class="tab-item" onclick="switchTab('history')">History</div>
+  </div>
+  <div class="tab-underline" id="tabUnderline"></div>
+
+  <div id="scannerView" class="tab-content">
+    <div class="scanner-box">UwU</div>
+    <button onclick="showSuccessPopup()">Simulate Scan</button>
+  </div>
+
+  <div id="historyView" class="tab-content hidden">
+    <div class="history-list" id="historyList"></div>
+  </div>
+
+  <div id="popup" class="popup hidden" onclick="hidePopup()">
+    <div class="popup-content">
+      <div class="checkmark">✔</div>
+      <p>Scan Berhasil</p>
+      <small>ketuk sekali untuk menutup</small>
+    </div>
+  </div>
+</body>
+</html>

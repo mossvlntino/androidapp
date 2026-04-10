@@ -1,0 +1,60 @@
+<!-- FILE: post.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Scanner</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+</head>
+
+<body>
+  <div class="scanner-wrapper">
+    <div class="scanner-container">
+    <button onclick="location.href='homepage.html'" class="btn">← Back</button>
+    <h2>Scanner Page</h2>
+      <div class="camera-container">
+        <video id="video" autoplay playsinline></video>
+      </div>
+    <div id="reader"></div>
+    <div id="result">Scan QR Code</div>
+    </div>
+
+    <div class="table-container">
+      <h3>Scanned History</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Data</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="scanTableBody"></tbody>
+        </table>
+    </div>
+  </div>
+
+  <script>
+    const video = document.getElementById("video");
+
+    navigator.mediaDevices.getUserMedia({ video: true })
+      .then((stream) => {
+        video.srcObject = stream;
+      })
+      .catch((err) => {
+        alert("Unable to access camera: " + err.message);
+        console.error("Camera error:", err);
+      });
+
+    let count = 1;
+    function addRowtoTable(data = "Sample Data"){
+      const table =document.getElementById("scanTableBody");
+      const newRow = table.insertRow();
+      newRow.insertCell(0).textContent = count++;
+      newRow.insertCell(1).textContent = decodedText;
+      newRow.insertCell(2).textContent = new Date().toLocaleTimeString;
+    }
+  </script>
+</body>
+</html>
