@@ -1,2 +1,2 @@
 # androidapp
-A simple desktop UI replica for a n android based application project
+A simple desktop UI replica for an android based application project
